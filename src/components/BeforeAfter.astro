@@ -138,13 +138,33 @@ const orderItems = [
 
   .ba__arrow {
     display: grid;
-    place-items: center;
+    justify-items: center;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .ba__arrow svg {
     width: 2.5rem;
     height: 2.5rem;
     transform: rotate(90deg);
+  }
+
+  /* En vertical (móvil), un hilo dorado conecta caos → orden */
+  @media (max-width: 959px) {
+    .ba__arrow::before,
+    .ba__arrow::after {
+      content: '';
+      width: 1px;
+      height: 1.5rem;
+    }
+
+    .ba__arrow::before {
+      background: linear-gradient(to bottom, transparent, var(--gold-border));
+    }
+
+    .ba__arrow::after {
+      background: linear-gradient(to top, transparent, var(--gold-border));
+    }
   }
 
   /* Orden: lista alineada estilo panel */

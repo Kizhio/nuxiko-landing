@@ -82,8 +82,24 @@ const badges = [
     padding-bottom: 2rem;
   }
 
+  /* Halo dorado difuso detrás de la composición: profundidad sin ruido */
+  .preal__visual::before {
+    content: '';
+    position: absolute;
+    inset: -8% -4%;
+    background: radial-gradient(
+      ellipse 60% 55% at 45% 45%,
+      rgba(201, 162, 75, 0.09),
+      transparent 70%
+    );
+    filter: blur(22px);
+    pointer-events: none;
+  }
+
   .preal__photo {
     aspect-ratio: 4 / 5;
+    /* Ligera rotación de collage: composición menos plana */
+    transform: rotate(-1.3deg);
   }
 
   /* ===== Móvil solapado ===== */
@@ -92,6 +108,7 @@ const badges = [
     right: 0;
     bottom: -0.5rem;
     width: min(200px, 52%);
+    transform: rotate(2deg);
     background: #050506;
     border: 1px solid var(--border-strong);
     border-radius: 22px;

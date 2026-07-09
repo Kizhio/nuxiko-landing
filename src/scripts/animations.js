@@ -150,31 +150,12 @@ function initScreensCarousel() {
 
   const wide = window.matchMedia('(min-width: 960px)');
   let active = 0;
-  let enabled = false;
+  let mode = null; // 'coverflow' (escritorio) | 'snap' (móvil, scroll nativo)
 
   const SPACING = 250; // px entre tarjetas laterales
   const TILT = 32; // grados de inclinación de las laterales
 
-  function render(animate = true) {
-    cards.forEach((card, i) => {
-      const off = i - active;
-      const abs = Math.abs(off);
-      const props = {
-        x: off * SPACING,
-        z: abs === 0 ? 0 : -180 - abs * 60,
-        rotationY: off === 0 ? 0 : off < 0 ? TILT : -TILT,
-        scale: off === 0 ? 1 : 0.86,
-        autoAlpha: abs > 2 ? 0 : off === 0 ? 1 : 0.55,
-        zIndex: 10 - abs,
-        duration: animate ? 0.65 : 0,
-        ease: 'power3.out',
-        overwrite: 'auto',
-      };
-      gsap.to(card, props);
-      card.classList.toggle('is-active', i === active);
-      card.setAttribute('aria-hidden', abs > 2 ? 'true' : 'false');
-    });
-
+  function updateUI() {
     dots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === active)));
     prevBtn.disabled = active === 0;
     nextBtn.disabled = active === cards.length - 1;
@@ -184,60 +165,118 @@ function initScreensCarousel() {
     }
   }
 
-  function goTo(i, animate = true) {
+  /* --- Modo coverflow (escritorio) --- */
+  function renderCoverflow(animate = true) {
+    cards.forEach((card, i) => {
+      const off = i - active;
+      const abs = Math.abs(off);
+      gsap.to(card, {
+        x: off * SPACING,
+        z: abs === 0 ? 0 : -180 - abs * 60,
+        rotationY: off === 0 ? 0 : off < 0 ? TILT : -TILT,
+        scale: off === 0 ? 1 : 0.86,
+        autoAlpha: abs > 2 ? 0 : off === 0 ? 1 : 0.55,
+        zIndex: 10 - abs,
+        duration: animate ? 0.65 : 0,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      });
+      card.classList.toggle('is-active', i === active);
+      card.setAttribute('aria-hidden', abs > 2 ? 'true' : 'false');
+    });
+    updateUI();
+  }
+
+  /* --- Modo snap (móvil): scroll nativo + tarjeta central destacada --- */
+  function centerOf(card) {
+    return card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+  }
+
+  function scrollToCard(i) {
+    track.scrollTo({ left: centerOf(cards[i]), behavior: 'smooth' });
+  }
+
+  let rafId = 0;
+  function onSnapScroll() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestD = Infinity;
+      cards.forEach((card, i) => {
+        const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      if (best !== active) {
+        active = best;
+        cards.forEach((card, i) => card.classList.toggle('is-snap', i === active));
+        updateUI();
+      }
+    });
+  }
+
+  function goTo(i) {
     active = gsap.utils.clamp(0, cards.length - 1, i);
-    render(animate);
+    if (mode === 'coverflow') renderCoverflow();
+    else scrollToCard(active);
   }
 
-  function enable() {
-    if (enabled) return;
-    enabled = true;
-    section.classList.add('is-coverflow');
-    controls.hidden = false;
-    goTo(active, false);
-  }
+  function setMode(next) {
+    if (mode === next) return;
 
-  function disable() {
-    if (!enabled) return;
-    enabled = false;
-    section.classList.remove('is-coverflow');
-    controls.hidden = true;
+    // limpiar el modo anterior
+    section.classList.remove('is-coverflow', 'is-snap-mode');
+    track.removeEventListener('scroll', onSnapScroll);
     cards.forEach((card) => {
       gsap.set(card, { clearProps: 'all' });
-      card.classList.remove('is-active');
+      card.classList.remove('is-active', 'is-snap');
       card.removeAttribute('aria-hidden');
     });
+
+    mode = next;
+    controls.hidden = false;
+
+    if (mode === 'coverflow') {
+      section.classList.add('is-coverflow');
+      renderCoverflow(false);
+    } else {
+      section.classList.add('is-snap-mode');
+      track.addEventListener('scroll', onSnapScroll, { passive: true });
+      cards[active].classList.add('is-snap');
+      scrollToCard(active);
+      updateUI();
+    }
   }
 
   prevBtn.addEventListener('click', () => goTo(active - 1));
   nextBtn.addEventListener('click', () => goTo(active + 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
 
-  // Clic en una tarjeta lateral → navegar hasta ella
+  // Clic en una tarjeta lateral → navegar hasta ella (solo coverflow)
   cards.forEach((card, i) => {
     card.addEventListener('click', () => {
-      if (enabled && i !== active) goTo(i);
+      if (mode === 'coverflow' && i !== active) goTo(i);
     });
   });
 
   // Teclado sobre el escenario
   track.addEventListener('keydown', (e) => {
-    if (!enabled) return;
     if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
   });
 
-  // Arrastre / swipe horizontal
+  // Arrastre con ratón en coverflow (en snap ya hay scroll nativo)
   let dragX = null;
-  track.addEventListener('pointerdown', (e) => { if (enabled) dragX = e.clientX; });
+  track.addEventListener('pointerdown', (e) => { if (mode === 'coverflow') dragX = e.clientX; });
   window.addEventListener('pointerup', (e) => {
-    if (!enabled || dragX === null) return;
+    if (mode !== 'coverflow' || dragX === null) return;
     const delta = e.clientX - dragX;
     dragX = null;
     if (Math.abs(delta) > 40) goTo(active + (delta < 0 ? 1 : -1));
   });
 
-  const sync = () => (wide.matches ? enable() : disable());
+  const sync = () => setMode(wide.matches ? 'coverflow' : 'snap');
   wide.addEventListener('change', sync);
   sync();
 }

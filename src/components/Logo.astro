@@ -20,19 +20,17 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
+// Versiones con transparencia real derivadas píxel a píxel de los PNG del
+// pack (mismo arte, fondo negro convertido en alpha): sin caja visible.
 const src = {
-  horizontal: `${base}brand/nuxiko-horizontal-logo.png`,
+  horizontal: `${base}brand/nuxiko-horizontal-transparent.png`,
   symbol: `${base}brand/nuxiko-symbol-transparent.png`,
-  stacked: `${base}brand/nuxiko-stacked-logo.png`,
+  stacked: `${base}brand/nuxiko-stacked-transparent.png`,
 }[variant];
-
-// horizontal y stacked traen fondo negro opaco: con mix-blend-mode:screen el
-// negro se funde con el fondo carbón de la web sin tocar el archivo original.
-const blend = variant !== 'symbol';
 ---
 
 <img
-  class:list={['logo', { 'logo--blend': blend }]}
+  class="logo"
   src={src}
   alt={alt}
   style={`height:${height}px`}
@@ -46,9 +44,5 @@ const blend = variant !== 'symbol';
     width: auto; /* mantiene la proporción: no se deforma */
     max-width: 100%;
     object-fit: contain;
-  }
-
-  .logo--blend {
-    mix-blend-mode: screen;
   }
 </style>

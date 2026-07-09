@@ -186,8 +186,37 @@ const screens = [
   }
 
   .scr-card {
-    flex: 0 0 min(340px, 84vw);
+    flex: 0 0 min(310px, 80vw);
     scroll-snap-align: center;
+  }
+
+  /* Modo snap con JS (móvil): la tarjeta centrada se destaca con borde
+     dorado y las laterales quedan atenuadas, tipo app showcase. */
+  .screens.is-snap-mode .scr-card {
+    opacity: 0.55;
+    transform: scale(0.95);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .screens.is-snap-mode .scr-card.is-snap {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .screens.is-snap-mode .scr-card.is-snap .scr {
+    border-color: var(--gold-border);
+    box-shadow:
+      0 24px 50px -18px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(201, 162, 75, 0.14);
+  }
+
+  .screens.is-snap-mode .scr-card__label {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .screens.is-snap-mode .scr-card.is-snap .scr-card__label {
+    opacity: 1;
   }
 
   .scr-card__label {

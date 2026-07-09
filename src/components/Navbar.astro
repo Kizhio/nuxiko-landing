@@ -13,8 +13,10 @@ const links = [
 <header class="nav">
   <div class="container nav__inner">
     <a href="#" class="nav__logo" aria-label="Nuxiko, inicio">
+      <!-- Logo completo Nuxiko en todos los tamaños; el símbolo solo es
+           fallback por debajo de 340px, donde el wordmark ya no cabe -->
       <span class="nav__logo-full"><Logo variant="horizontal" height={34} alt="" /></span>
-      <span class="nav__logo-symbol"><Logo variant="symbol" height={30} alt="" /></span>
+      <span class="nav__logo-symbol"><Logo variant="symbol" height={28} alt="" /></span>
     </a>
 
     <nav class="nav__links" aria-label="Secciones">
@@ -51,18 +53,38 @@ const links = [
     text-decoration: none;
   }
 
-  /* Móvil: solo el símbolo del pack; escritorio: logo horizontal completo */
-  .nav__logo-full {
+  /* Logo completo Nuxiko siempre. En pantallas pequeñas se reduce antes
+     de ocultarse; el símbolo solo queda como último fallback <340px. */
+  .nav__logo-symbol {
     display: none;
   }
 
-  @media (min-width: 640px) {
+  @media (max-width: 639px) {
+    .nav__logo-full :global(.logo) {
+      height: 28px !important;
+    }
+  }
+
+  @media (max-width: 379px) {
+    .nav__logo-full :global(.logo) {
+      height: 24px !important;
+    }
+  }
+
+  @media (max-width: 339px) {
+    .nav__logo-full :global(.logo) {
+      height: 22px !important;
+    }
+  }
+
+  /* Último fallback: solo en pantallas extremadamente estrechas */
+  @media (max-width: 299px) {
     .nav__logo-full {
-      display: block;
+      display: none;
     }
 
     .nav__logo-symbol {
-      display: none;
+      display: block;
     }
   }
 

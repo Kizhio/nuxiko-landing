@@ -178,6 +178,12 @@
     min-width: 0;
   }
 
+  /* Claim con más presencia en pantallas pequeñas (en escritorio manda
+     el clamp global de h1) */
+  .hero__title {
+    font-size: clamp(2.55rem, 9.5vw, 4.2rem);
+  }
+
   .hero__title em {
     font-style: normal;
     color: var(--gold);
@@ -234,6 +240,24 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold-border) 30%, var(--gold-border) 70%, transparent);
     pointer-events: none;
+  }
+
+  /* En táctil no hay tilt interactivo: perspectiva estática ligera para
+     que el mockup no quede plano. En dispositivos con ratón la gestiona
+     GSAP y esta regla no aplica. */
+  @media (hover: none) {
+    .mockup {
+      transform: perspective(950px) rotateX(3deg) rotateY(-3.5deg);
+    }
+
+    .hero__glow {
+      inset: -14% -10%;
+      background: radial-gradient(
+        ellipse 62% 52% at 55% 38%,
+        rgba(201, 162, 75, 0.13),
+        transparent 70%
+      );
+    }
   }
 
   .mockup {

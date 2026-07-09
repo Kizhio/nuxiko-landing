@@ -67,4 +67,15 @@ const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Quiero una
     font-size: 0.85rem;
     color: var(--text-dim);
   }
+
+  /* Móvil: botones a ancho completo, más cómodos de pulsar */
+  @media (max-width: 639px) {
+    .cta__buttons {
+      width: 100%;
+    }
+
+    .cta__buttons .btn {
+      flex: 1 1 100%;
+    }
+  }
 </style>

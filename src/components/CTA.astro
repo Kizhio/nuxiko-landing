@@ -1,0 +1,70 @@
+---
+// CTA final. Sin backend: el botón principal es un mailto configurable.
+// CONFIGURAR: cambia el email (o sustituye por un enlace a Calendly/Tally/etc.)
+const CONTACT_EMAIL = 'hola@nuxiko.example.com';
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Quiero una demo de Nuxiko')}&body=${encodeURIComponent('Hola,\n\nMe gustaría ver Nuxiko en acción. Os cuento cómo trabaja mi empresa:\n\n- Sector:\n- Nº de operarios aprox.:\n- Lo que más nos duele hoy:\n')}`;
+---
+
+<section class="section cta" id="contacto" aria-labelledby="cta-title">
+  <div class="container cta__inner" data-reveal>
+    <p class="kicker">Siguiente paso</p>
+    <h2 id="cta-title">¿Vemos Nuxiko con tus datos?</h2>
+    <p class="lead">
+      Cuéntanos cómo trabaja tu empresa y te enseñamos cómo quedaría en Nuxiko. Demo real, sin
+      compromiso.
+    </p>
+
+    <div class="cta__buttons">
+      <a href={mailto} class="btn btn--primary">Solicitar demo</a>
+      <a href={mailto} class="btn btn--ghost">Quiero ver Nuxiko en acción</a>
+    </div>
+
+    <p class="cta__note">Respondemos personas, no un autoresponder.</p>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Halo dorado sutil detrás del CTA */
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 -50%;
+    height: 100%;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(201, 162, 75, 0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta__inner {
+    position: relative;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+
+  .cta__inner .kicker::before {
+    display: none;
+  }
+
+  .cta__inner .lead {
+    margin-top: 1rem;
+  }
+
+  .cta__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 2.25rem;
+  }
+
+  .cta__note {
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+</style>

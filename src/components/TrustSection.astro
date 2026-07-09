@@ -1,0 +1,52 @@
+---
+// Sección confianza: sin clientes inventados ni cifras falsas. Solo origen real.
+const statements = [
+  'Diseñado desde trabajo real de campo, no desde una pizarra.',
+  'Creado con responsables que necesitan ver qué pasa, no solo recibir mensajes.',
+  'Pensado para equipos que trabajan fuera de una oficina.',
+];
+---
+
+<section class="section section--alt" aria-labelledby="trust-title">
+  <div class="container">
+    <h2 id="trust-title" class="visually-hidden">Por qué confiar en Nuxiko</h2>
+    <div class="trust" data-reveal-group>
+      {
+        statements.map((s) => (
+          <p class="trust__statement" data-reveal>
+            {s}
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust {
+    display: grid;
+    gap: 2rem;
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .trust__statement {
+    position: relative;
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 550;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    padding-left: 1.5rem;
+  }
+
+  .trust__statement::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+</style>

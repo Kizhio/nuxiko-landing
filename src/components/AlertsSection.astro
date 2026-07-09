@@ -1,0 +1,205 @@
+---
+// Sección alertas inteligentes: panel simulado + explicación honesta (sin IA).
+const alerts = [
+  {
+    tag: 'Riego',
+    text: 'Zona 4 sin registro de riego en los últimos 7 días.',
+    time: 'hace 2 h',
+  },
+  {
+    tag: 'Avisos',
+    text: 'Aviso #231 lleva 3 días sin responsable asignado.',
+    time: 'hace 5 h',
+  },
+  {
+    tag: 'Reportes',
+    text: '6 reportes pendientes de validar desde el lunes.',
+    time: 'hoy',
+  },
+  {
+    tag: 'Vehículos',
+    text: 'Furgoneta 03: revisión programada en 12 días.',
+    time: 'hoy',
+  },
+];
+
+const checks = [
+  'Detecta patrones sobre tus datos reales, no sobre suposiciones',
+  'Tareas habituales que esta semana nadie ha registrado',
+  'Avisos abiertos que llevan demasiado sin moverse',
+  'Comparativa con el histórico anual de tu empresa',
+];
+---
+
+<section class="section" id="alertas" aria-labelledby="alertas-title">
+  <div class="container alerts">
+    <div class="alerts__copy">
+      <div data-reveal>
+        <p class="kicker">Alertas inteligentes</p>
+        <h2 id="alertas-title">Alertas inteligentes. Y no, no es IA.</h2>
+        <p class="lead">
+          Nada de magia ni algoritmos misteriosos. Nuxiko mira tus datos reales y te avisa cuando
+          algo se sale del patrón.
+        </p>
+      </div>
+
+      <ul class="alerts__checks" role="list" data-reveal-group>
+        {
+          checks.map((c) => (
+            <li data-reveal>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13l4 4 10-10" />
+              </svg>
+              {c}
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="alerts__motto" data-reveal>
+        «No adivina. No inventa. Solo te avisa cuando los datos
+        <em> dicen que algo merece atención.</em>»
+      </p>
+    </div>
+
+    <!-- Panel de alertas simulado. Las alertas "llegan" una a una con GSAP.
+         REEMPLAZAR (opcional): captura real del panel de alertas de Nuxiko. -->
+    <div class="alerts__panel card" data-reveal aria-hidden="true">
+      <div class="alerts__panel-head">
+        <span class="alerts__panel-title">Centro de alertas</span>
+        <span class="alerts__panel-count">{alerts.length} nuevas</span>
+      </div>
+      <div class="alerts__list">
+        {
+          alerts.map((a) => (
+            <div class="alerts__item" data-alert>
+              <span class="alerts__tag">{a.tag}</span>
+              <p>{a.text}</p>
+              <span class="alerts__time">{a.time}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .alerts {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .alerts__checks {
+    margin-top: 2rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .alerts__checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .alerts__checks svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .alerts__motto {
+    margin-top: 2rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--gold);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 550;
+    max-width: 38ch;
+  }
+
+  .alerts__motto em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  /* ===== Panel simulado ===== */
+  .alerts__panel {
+    align-self: start;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .alerts__panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-alt);
+  }
+
+  .alerts__panel-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .alerts__panel-count {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .alerts__list {
+    padding: 1rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .alerts__item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+  }
+
+  .alerts__item p {
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .alerts__tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .alerts__time {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 960px) {
+    .alerts {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+  }
+</style>

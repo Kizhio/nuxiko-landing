@@ -1,0 +1,199 @@
+---
+// Sección Antes/Después: caos (chat, excel, fotos sueltas) vs orden (panel Nuxiko).
+// GSAP anima los elementos del caos "recolocándose" al hacer scroll.
+const chaosItems = [
+  { icon: '💬', label: '«te paso el parte luego»' },
+  { icon: '📊', label: 'partes_FINAL_v3.xlsx' },
+  { icon: '📷', label: 'IMG_4821.jpg (¿de qué obra era?)' },
+  { icon: '📞', label: 'llamada perdida (2)' },
+  { icon: '🎙️', label: 'audio 2:47 min' },
+  { icon: '📝', label: 'nota en la guantera' },
+];
+
+const orderItems = [
+  { label: 'Parte #482 — Mantenimiento Nave 2', status: 'Validado' },
+  { label: 'Aviso #231 — asignado a M. Torres', status: 'En curso' },
+  { label: 'Reporte semanal — Limpieza oficinas', status: 'Enviado' },
+  { label: 'Furgoneta 03 — repostaje registrado', status: 'Hoy' },
+  { label: 'Informe mensual listo para el cliente', status: 'Generado' },
+];
+---
+
+<section class="section" id="antes-despues" aria-labelledby="ba-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">El cambio</p>
+      <h2 id="ba-title">Del caos al control. Literalmente.</h2>
+    </div>
+
+    <div class="ba">
+      <!-- ANTES: elementos desordenados -->
+      <div class="ba__panel ba__panel--before" data-reveal>
+        <h3 class="ba__label ba__label--before">Antes</h3>
+        <div class="ba__chaos">
+          {
+            chaosItems.map((item, i) => (
+              <div class={`ba__chaos-item ba__chaos-item--${i + 1}`} data-chaos>
+                <span aria-hidden="true">{item.icon}</span>
+                {item.label}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Flecha dorada de transición -->
+      <div class="ba__arrow" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 24h30M28 14l10 10-10 10" data-line />
+        </svg>
+      </div>
+
+      <!-- DESPUÉS: panel ordenado -->
+      <div class="ba__panel ba__panel--after" data-reveal>
+        <h3 class="ba__label ba__label--after">Después</h3>
+        <div class="ba__order">
+          {
+            orderItems.map((item) => (
+              <div class="ba__order-item" data-order>
+                <span class="ba__order-label">{item.label}</span>
+                <span class="ba__order-status">{item.status}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ba {
+    display: grid;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .ba__panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    min-height: 320px;
+  }
+
+  .ba__panel--before {
+    background: var(--bg-alt);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ba__panel--after {
+    background: var(--card);
+    border-color: var(--gold-border);
+  }
+
+  .ba__label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .ba__label--before {
+    color: var(--text-dim);
+  }
+
+  .ba__label--after {
+    color: var(--gold);
+  }
+
+  /* Caos: elementos rotados y descolocados con CSS; GSAP los agita al entrar */
+  .ba__chaos {
+    position: relative;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .ba__chaos-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.9rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .ba__chaos-item--1 { transform: rotate(-2deg) translateX(4%); }
+  .ba__chaos-item--2 { transform: rotate(1.5deg) translateX(18%); }
+  .ba__chaos-item--3 { transform: rotate(-1deg) translateX(-2%); }
+  .ba__chaos-item--4 { transform: rotate(2.5deg) translateX(24%); }
+  .ba__chaos-item--5 { transform: rotate(-2.5deg) translateX(8%); }
+  .ba__chaos-item--6 { transform: rotate(1deg) translateX(30%); }
+
+  .ba__arrow {
+    display: grid;
+    place-items: center;
+  }
+
+  .ba__arrow svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    transform: rotate(90deg);
+  }
+
+  /* Orden: lista alineada estilo panel */
+  .ba__order {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .ba__order-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .ba__order-label {
+    min-width: 0;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ba__order-status {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  @media (min-width: 960px) {
+    .ba {
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+    }
+
+    .ba__arrow svg {
+      transform: none;
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+</style>

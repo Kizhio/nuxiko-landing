@@ -1,0 +1,419 @@
+---
+// Hero principal: titular, CTAs y mockup de dashboard construido en CSS/SVG.
+// El mockup es 100% HTML/CSS para poder animarlo por piezas con GSAP.
+// REEMPLAZAR (opcional, más adelante): el bloque .mockup entero puede
+// sustituirse por una captura real de la app cuando exista.
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="kicker" data-hero="kicker">Gestión operativa para empresas de servicios</p>
+
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__line" data-hero="line">Controla el trabajo real,</span>
+        <span class="hero__line" data-hero="line">no el caos <em>del día a día.</em></span>
+      </h1>
+
+      <p class="lead" data-hero="sub">
+        Nuxiko pone partes de trabajo, avisos, equipos, vehículos y documentos en un solo sitio.
+        Todo deja de vivir en WhatsApps, fotos sueltas y «creo que ya está hecho».
+      </p>
+
+      <div class="hero__ctas" data-hero="ctas">
+        <a href="#contacto" class="btn btn--primary">Solicitar demo</a>
+        <a href="#solucion" class="btn btn--ghost">Ver cómo funciona</a>
+      </div>
+
+      <p class="hero__note" data-hero="note">
+        Sin permanencia. Sin tarjeta. Sin PowerPoint de 40 diapositivas.
+      </p>
+    </div>
+
+    <!-- ===== Mockup del dashboard (CSS puro) ===== -->
+    <div class="hero__visual" data-hero="mockup" aria-hidden="true">
+      <div class="mockup">
+        <div class="mockup__topbar">
+          <span class="mockup__dot"></span>
+          <span class="mockup__dot"></span>
+          <span class="mockup__dot"></span>
+          <span class="mockup__url">app.nuxiko — Panel de operaciones</span>
+        </div>
+
+        <div class="mockup__body">
+          <aside class="mockup__side">
+            <div class="mockup__nav mockup__nav--active">Partes</div>
+            <div class="mockup__nav">Avisos</div>
+            <div class="mockup__nav">Reportes</div>
+            <div class="mockup__nav">Vehículos</div>
+            <div class="mockup__nav">Inventario</div>
+            <div class="mockup__nav">Documentos</div>
+          </aside>
+
+          <div class="mockup__main">
+            <div class="mockup__kpis">
+              <div class="mockup__kpi">
+                <span class="mockup__kpi-num" data-counter="14">14</span>
+                <span class="mockup__kpi-label">Partes hoy</span>
+              </div>
+              <div class="mockup__kpi">
+                <span class="mockup__kpi-num" data-counter="3">3</span>
+                <span class="mockup__kpi-label">Avisos abiertos</span>
+              </div>
+              <div class="mockup__kpi">
+                <span class="mockup__kpi-num" data-counter="6">6</span>
+                <span class="mockup__kpi-label">Por validar</span>
+              </div>
+            </div>
+
+            <!-- Ejemplos mezclados a propósito: mantenimiento, limpieza,
+                 vehículos… para no parecer un sector concreto -->
+            <div class="mockup__list">
+              <div class="mockup__row">
+                <span class="mockup__row-title">Mantenimiento — Nave 2, revisión climatización</span>
+                <span class="mockup__badge mockup__badge--ok">Validado</span>
+              </div>
+              <div class="mockup__row">
+                <span class="mockup__row-title">Limpieza — Oficinas C/ Mayor, turno mañana</span>
+                <span class="mockup__badge mockup__badge--ok">Validado</span>
+              </div>
+              <div class="mockup__row">
+                <span class="mockup__row-title">Aviso — Fuga en zona común, bloque B</span>
+                <span class="mockup__badge mockup__badge--warn">Asignado</span>
+              </div>
+              <div class="mockup__row">
+                <span class="mockup__row-title">Vehículo 4827-KLM — repostaje registrado</span>
+                <span class="mockup__badge">Hoy 9:12</span>
+              </div>
+              <div class="mockup__row">
+                <span class="mockup__row-title">Inventario — salida de material, obra Norte</span>
+                <span class="mockup__badge mockup__badge--warn">Pendiente</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas flotantes alrededor del mockup -->
+      <div class="float-card float-card--1" data-float>
+        <span class="float-card__icon float-card__icon--ok">✓</span>
+        <div>
+          <strong>Parte #482 validado</strong>
+          <small>con fotos y firma</small>
+        </div>
+      </div>
+
+      <div class="float-card float-card--2" data-float>
+        <span class="float-card__icon float-card__icon--gold">!</span>
+        <div>
+          <strong>Alerta: aviso sin responsable</strong>
+          <small>lleva 3 días abierto</small>
+        </div>
+      </div>
+
+      <div class="float-card float-card--3" data-float>
+        <span class="float-card__icon">🚐</span>
+        <div>
+          <strong>Furgoneta 03</strong>
+          <small>revisión en 12 días</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: calc(4rem + 4rem) 4rem; /* deja hueco a la navbar fija */
+    overflow: hidden;
+  }
+
+  /* Grid de puntos técnico de fondo + halo dorado sutil */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(244, 242, 237, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 75%);
+  }
+
+  /* Halo dorado fuera del elemento enmascarado (evita bordes duros) */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60%;
+    height: 70%;
+    background: radial-gradient(circle closest-side, rgba(201, 162, 75, 0.07), transparent);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  /* Evita que los textos nowrap del mockup fuercen el ancho de la rejilla */
+  .hero__inner > * {
+    min-width: 0;
+  }
+
+  .hero__title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero__line {
+    display: block;
+  }
+
+  .hero__copy .lead {
+    margin-top: 1.4rem;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2rem;
+  }
+
+  .hero__note {
+    margin-top: 1.1rem;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  /* ===== Mockup ===== */
+  .hero__visual {
+    position: relative;
+    max-width: 640px;
+  }
+
+  .mockup {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow:
+      0 30px 60px -20px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(201, 162, 75, 0.06);
+    overflow: hidden;
+    font-size: 0.72rem;
+  }
+
+  .mockup__topbar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-alt);
+  }
+
+  .mockup__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  .mockup__url {
+    margin-left: 0.6rem;
+    color: var(--text-dim);
+    font-size: 0.68rem;
+  }
+
+  .mockup__body {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .mockup__side {
+    border-right: 1px solid var(--border);
+    padding: 0.7rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  .mockup__nav {
+    padding: 0.4rem 0.55rem;
+    border-radius: 6px;
+    color: var(--text-dim);
+  }
+
+  .mockup__nav--active {
+    background: var(--gold-dim);
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .mockup__main {
+    padding: 0.8rem;
+    display: grid;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+
+  .mockup__main > * {
+    min-width: 0;
+  }
+
+  .mockup__kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .mockup__kpi {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.7rem;
+    display: grid;
+  }
+
+  .mockup__kpi-num {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .mockup__kpi-label {
+    color: var(--text-dim);
+    font-size: 0.65rem;
+  }
+
+  .mockup__list {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .mockup__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.7rem;
+  }
+
+  .mockup__row-title {
+    min-width: 0;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mockup__badge {
+    flex-shrink: 0;
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+
+  .mockup__badge--ok {
+    color: var(--ok);
+    border-color: rgba(125, 168, 123, 0.4);
+    background: rgba(125, 168, 123, 0.08);
+  }
+
+  .mockup__badge--warn {
+    color: var(--gold-light);
+    border-color: var(--gold-border);
+    background: var(--gold-dim);
+  }
+
+  /* ===== Tarjetas flotantes ===== */
+  .float-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.8rem;
+    box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.8);
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .float-card strong {
+    display: block;
+    color: var(--text);
+  }
+
+  .float-card small {
+    color: var(--text-dim);
+    font-size: 0.66rem;
+  }
+
+  .float-card__icon {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .float-card__icon--ok {
+    color: var(--ok);
+    border-color: rgba(125, 168, 123, 0.4);
+  }
+
+  .float-card__icon--gold {
+    color: var(--gold);
+    border-color: var(--gold-border);
+    font-weight: 700;
+  }
+
+  .float-card--1 {
+    top: -1.2rem;
+    right: 0.5rem;
+  }
+
+  .float-card--2 {
+    bottom: 22%;
+    left: -0.75rem;
+  }
+
+  .float-card--3 {
+    bottom: -1.2rem;
+    right: 8%;
+  }
+
+  /* ===== Escritorio ===== */
+  @media (min-width: 960px) {
+    .hero {
+      padding-block: calc(4rem + 6rem) 7rem;
+    }
+
+    .hero__inner {
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .float-card--2 {
+      left: -2.5rem;
+    }
+  }
+</style>

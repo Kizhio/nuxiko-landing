@@ -1,0 +1,52 @@
+---
+// Layout base: SEO, Open Graph, fuente self-hosted y estilos globales.
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Nuxiko — Gestión operativa para empresas de servicios',
+  description = 'Partes de trabajo, avisos, equipos, vehículos y documentos en un solo sitio. Nuxiko convierte el trabajo diario en información clara, trazable y útil.',
+} = Astro.props;
+
+// BASE_URL respeta la opción `base` (GitHub Pages sirve bajo /nuxiko-landing/)
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const ogImage = new URL(`${base}og-image.png`, Astro.site ?? Astro.url);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Nuxiko" />
+    <!-- REEMPLAZAR: crear public/og-image.png (1200x630) con branding Nuxiko -->
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#0a0a0b" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <slot />
+    <script>
+      import '../scripts/animations.js';
+    </script>
+  </body>
+</html>

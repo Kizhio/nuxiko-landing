@@ -1,0 +1,46 @@
+---
+// Pie de página simple.
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#" class="footer__logo" aria-label="Nuxiko, volver arriba">
+      <span class="wordmark">Nux<span class="wordmark__i">i</span>ko</span>
+    </a>
+    <p class="footer__tagline">Gestión operativa para empresas de servicios.</p>
+    <p class="footer__legal">© {year} Nuxiko. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-block: 2.5rem;
+    background: var(--bg-alt);
+  }
+
+  .footer__inner {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer__logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .footer__tagline {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer__legal {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+  }
+</style>

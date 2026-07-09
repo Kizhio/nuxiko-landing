@@ -1,0 +1,99 @@
+---
+// Barra de navegación fija con enlaces ancla a las secciones.
+const links = [
+  { href: '#problema', label: 'El problema' },
+  { href: '#solucion', label: 'La solución' },
+  { href: '#modulos', label: 'Módulos' },
+  { href: '#roles', label: 'Roles' },
+];
+---
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#" class="nav__logo" aria-label="Nuxiko, inicio">
+      <!-- Isotipo: hexágono dorado con N blanca (versión SVG del logo) -->
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e3c87e"></stop>
+            <stop offset="1" stop-color="#c9a24b"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M32 2 58 17v30L32 62 6 47V17Z" fill="url(#logo-gold)"></path>
+        <path
+          d="M21 47V20l22 25V17"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="7.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+      <span class="wordmark">Nux<span class="wordmark__i">i</span>ko</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Secciones">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <a href="#contacto" class="btn btn--primary nav__cta">Solicitar demo</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 10, 11, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 4rem;
+  }
+
+  .nav__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav__links {
+    display: none;
+    gap: 1.75rem;
+  }
+
+  .nav__links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+
+  .nav__links a:hover,
+  .nav__links a:focus-visible {
+    color: var(--gold-light);
+  }
+
+  .nav__cta {
+    padding: 0.55rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 768px) {
+    .nav__links {
+      display: flex;
+    }
+  }
+</style>

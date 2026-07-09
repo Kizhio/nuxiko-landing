@@ -1,0 +1,117 @@
+---
+// Sección problema: los dolores reales de gestionar equipos en campo.
+const problems = [
+  {
+    icon: '💬',
+    title: 'El parte por WhatsApp',
+    text: 'Tres fotos, un audio de dos minutos y «ya te lo paso bien luego». Nunca llega.',
+  },
+  {
+    icon: '❓',
+    title: 'El aviso huérfano',
+    text: 'Alguien lo apuntó. Nadie sabe quién. Nadie lo hizo.',
+  },
+  {
+    icon: '📞',
+    title: 'El cliente que pregunta',
+    text: '«¿Cómo va lo mío?» Y tú buscando en cuatro chats distintos para responder.',
+  },
+  {
+    icon: '👻',
+    title: 'La tarea fantasma',
+    text: '«Yo creía que ya estaba hecho.» La frase que más dinero cuesta.',
+  },
+  {
+    icon: '🗂️',
+    title: 'Documentos por todas partes',
+    text: 'El plano está en un email. O en un pendrive. O en el coche de alguien.',
+  },
+  {
+    icon: '🔓',
+    title: 'Permisos difusos',
+    text: 'O todo el mundo lo ve todo, o nadie ve nada. No hay término medio.',
+  },
+];
+---
+
+<section class="section" id="problema" aria-labelledby="problema-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">El problema</p>
+      <h2 id="problema-title">Te suena, ¿verdad?</h2>
+      <p class="lead">Si gestionas equipos en campo, probablemente vives esto cada semana:</p>
+    </div>
+
+    <div class="problems" data-reveal-group>
+      {
+        problems.map((p) => (
+          <article class="card problem" data-reveal data-tilt>
+            <span class="problem__icon" aria-hidden="true">
+              {p.icon}
+            </span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="problems__closing" data-reveal>
+      Nada de esto es culpa de tu equipo. Es culpa de gestionar trabajo de campo
+      <strong> con herramientas de chat.</strong>
+    </p>
+  </div>
+</section>
+
+<style>
+  .problems {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .problem__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .problem h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  .problem p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .problems__closing {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    max-width: 40ch;
+    color: var(--text-muted);
+  }
+
+  .problems__closing strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .problems {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .problems {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+  }
+</style>

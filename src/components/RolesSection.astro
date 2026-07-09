@@ -1,0 +1,123 @@
+---
+// Sección roles: qué ve y qué hace cada tipo de usuario.
+const roles = [
+  {
+    name: 'Admin',
+    sees: 'Todo: empresas, módulos, roles, catálogos y configuración.',
+    does: 'Configura la plataforma, activa módulos y decide quién ve qué.',
+  },
+  {
+    name: 'Operario',
+    sees: 'Sus tareas del día, sus partes y sus avisos asignados.',
+    does: 'Rellena partes desde el móvil con fotos y firma. Sin formularios eternos.',
+  },
+  {
+    name: 'Empresa',
+    sees: 'Sus equipos, sus trabajos, sus vehículos y sus informes.',
+    does: 'Supervisa y valida reportes sin perseguir a nadie por teléfono.',
+  },
+  {
+    name: 'Cliente',
+    sees: 'El estado de sus servicios, avisos e histórico.',
+    does: 'Deja de preguntar por teléfono. Empieza a consultar.',
+  },
+  {
+    name: 'Ingeniero / Técnico',
+    sees: 'Planos, documentación técnica e histórico de intervenciones.',
+    does: 'Consulta y aporta criterio técnico donde hace falta.',
+  },
+];
+---
+
+<section class="section" id="roles" aria-labelledby="roles-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">Roles y permisos</p>
+      <h2 id="roles-title">Cada rol ve lo que tiene que ver. Ni más, ni menos.</h2>
+      <p class="lead">
+        Sin permisos difusos: cada persona entra y encuentra exactamente su parte del trabajo.
+      </p>
+    </div>
+
+    <div class="roles" data-reveal-group>
+      {
+        roles.map((r) => (
+          <article class="card role" data-reveal data-tilt>
+            <h3 class="role__name">{r.name}</h3>
+            <dl class="role__details">
+              <dt>Qué ve</dt>
+              <dd>{r.sees}</dd>
+              <dt>Qué hace</dt>
+              <dd>{r.does}</dd>
+            </dl>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .roles {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .role__name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .role__name::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .role__details {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+  }
+
+  .role__details dt {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.6rem;
+  }
+
+  .role__details dt:first-of-type {
+    margin-top: 0;
+  }
+
+  .role__details dd {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 640px) {
+    .roles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .roles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Con 5 tarjetas, las dos últimas se centran visualmente ocupando fila propia */
+    .role:nth-child(4) {
+      grid-column: 1 / 2;
+    }
+  }
+</style>

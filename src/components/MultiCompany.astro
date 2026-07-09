@@ -1,0 +1,70 @@
+---
+// Sección multiempresa: cada empresa con su configuración y datos separados.
+const points = [
+  {
+    title: 'Módulos propios',
+    text: 'Cada empresa activa solo lo que usa: la de limpieza no ve riegos, la de jardinería sí.',
+  },
+  {
+    title: 'Roles y permisos propios',
+    text: 'Los roles se definen por empresa. Un encargado aquí no es un encargado allá.',
+  },
+  {
+    title: 'Catálogos propios',
+    text: 'Tipos de trabajo, materiales, zonas: cada empresa habla su propio idioma.',
+  },
+  {
+    title: 'Datos separados',
+    text: 'Cada empresa ve exclusivamente lo suyo. Sin cruces, sin sorpresas.',
+  },
+];
+---
+
+<section class="section section--alt" id="multiempresa" aria-labelledby="multi-title">
+  <div class="container multi">
+    <div class="section-head" data-reveal>
+      <p class="kicker">Multiempresa</p>
+      <h2 id="multi-title">Una plataforma, cada empresa a lo suyo.</h2>
+      <p class="lead">
+        Nuxiko es adaptable por empresa: configurable por módulos, roles y catálogos, con los datos
+        de cada organización completamente separados.
+      </p>
+    </div>
+
+    <div class="multi__grid" data-reveal-group>
+      {
+        points.map((p) => (
+          <article class="card multi__point" data-reveal>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .multi__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .multi__point h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+    color: var(--gold-light);
+  }
+
+  .multi__point p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 720px) {
+    .multi__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+</style>

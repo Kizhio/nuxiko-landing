@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3c87e"/>
+      <stop offset="1" stop-color="#c9a24b"/>
+    </linearGradient>
+  </defs>
+  <!-- Hexágono dorado con N blanca — versión SVG del logo Nuxiko.
+       REEMPLAZAR: cuando exista el archivo vectorial definitivo del logo,
+       sustituir este SVG manteniendo el nombre favicon.svg -->
+  <path d="M32 2 58 17v30L32 62 6 47V17Z" fill="url(#g)"/>
+  <path d="M21 47V20l22 25V17" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

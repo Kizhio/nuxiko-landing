@@ -1,0 +1,169 @@
+---
+// Grid de módulos con iconos SVG lineales dorados y líneas de conexión animadas.
+// Los paths de los iconos son trazos simples de 24x24 (estilo linear).
+const modules = [
+  {
+    title: 'Partes de trabajo',
+    text: 'Del móvil al panel: qué se hizo, quién, cuándo y con qué fotos.',
+    icon: 'M8 3h8v3H8zM6 6h12a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM9 12h6M9 16h4',
+  },
+  {
+    title: 'Reportes',
+    text: 'Informes claros que se validan en un clic, no en tres llamadas.',
+    icon: 'M5 4h14v16H5zM9 15v-3M12 15V9M15 15v-5',
+  },
+  {
+    title: 'Avisos',
+    text: 'Cada aviso con responsable, estado y fecha. Se acabaron los huérfanos.',
+    icon: 'M12 4a5 5 0 0 1 5 5v4l2 3H5l2-3V9a5 5 0 0 1 5-5zM10 19a2 2 0 0 0 4 0',
+  },
+  {
+    title: 'Alertas inteligentes',
+    text: 'Te avisa cuando los datos dicen que algo merece atención. Sin IA, sin humo.',
+    icon: 'M12 3v3M12 18v3M3 12h3M18 12h3M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  },
+  {
+    title: 'Inventario',
+    text: 'Material que entra, sale y se gasta. Con nombre y apellidos.',
+    icon: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
+  },
+  {
+    title: 'Vehículos y combustible',
+    text: 'ITV, mantenimientos, repostajes y quién llevó qué furgoneta y cuándo.',
+    icon: 'M5 13l1.5-5A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.9 2l1.5 5M4 13h16v4h-2M4 13v4h2m0 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m4 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0',
+  },
+  {
+    title: 'Documentos',
+    text: 'Contratos, certificados y manuales donde toca. No en un pendrive.',
+    icon: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+  },
+  {
+    title: 'Planos',
+    text: 'Zonas, instalaciones y riegos si tu empresa los usa. Todo localizable.',
+    icon: 'M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2zM9 3v16M15 5v16',
+  },
+  {
+    title: 'Permisos y roles',
+    text: 'Configurable por módulos, roles y catálogos. Cada empresa a su manera.',
+    icon: 'M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7zM9.5 12l2 2 3.5-3.5',
+  },
+];
+---
+
+<section class="section section--alt" id="modulos" aria-labelledby="modulos-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">Módulos</p>
+      <h2 id="modulos-title">Activa lo que necesitas. Ignora lo que no.</h2>
+      <p class="lead">
+        Nuxiko es modular: cada empresa trabaja con sus piezas, conectadas entre sí.
+      </p>
+    </div>
+
+    <div class="modules-wrap">
+      <!-- Líneas doradas de conexión (decorativas, se dibujan al hacer scroll) -->
+      <svg
+        class="modules-lines"
+        viewBox="0 0 1100 700"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path data-line d="M 183 120 H 916" />
+        <path data-line d="M 183 350 H 916" />
+        <path data-line d="M 183 580 H 916" />
+        <path data-line d="M 183 120 V 580" />
+        <path data-line d="M 550 120 V 580" />
+        <path data-line d="M 916 120 V 580" />
+      </svg>
+
+      <div class="modules" data-reveal-group>
+        {
+          modules.map((m) => (
+            <article class="card module" data-reveal data-tilt>
+              <svg
+                class="module__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={m.icon} />
+              </svg>
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .modules-wrap {
+    position: relative;
+  }
+
+  .modules-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+  }
+
+  .modules-lines path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1;
+    opacity: 0.25;
+  }
+
+  .modules {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .module {
+    background: var(--card);
+  }
+
+  .module__icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .module h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .module p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  @media (min-width: 640px) {
+    .modules {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .modules {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .modules-lines {
+      display: block;
+    }
+  }
+</style>

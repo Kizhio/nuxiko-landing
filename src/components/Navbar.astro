@@ -1,5 +1,7 @@
 ---
 // Barra de navegación fija con enlaces ancla a las secciones.
+import Logo from './Logo.astro';
+
 const links = [
   { href: '#problema', label: 'El problema' },
   { href: '#solucion', label: 'La solución' },
@@ -11,24 +13,8 @@ const links = [
 <header class="nav">
   <div class="container nav__inner">
     <a href="#" class="nav__logo" aria-label="Nuxiko, inicio">
-      <!-- Isotipo: hexágono dorado con N blanca (versión SVG del logo) -->
-      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <linearGradient id="logo-gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#e3c87e"></stop>
-            <stop offset="1" stop-color="#c9a24b"></stop>
-          </linearGradient>
-        </defs>
-        <path d="M32 2 58 17v30L32 62 6 47V17Z" fill="url(#logo-gold)"></path>
-        <path
-          d="M21 47V20l22 25V17"
-          fill="none"
-          stroke="#ffffff"
-          stroke-width="7.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"></path>
-      </svg>
-      <span class="wordmark">Nux<span class="wordmark__i">i</span>ko</span>
+      <span class="nav__logo-full"><Logo variant="horizontal" height={34} alt="" /></span>
+      <span class="nav__logo-symbol"><Logo variant="symbol" height={30} alt="" /></span>
     </a>
 
     <nav class="nav__links" aria-label="Secciones">
@@ -62,11 +48,22 @@ const links = [
   .nav__logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-weight: 700;
-    font-size: 1.15rem;
-    letter-spacing: -0.02em;
     text-decoration: none;
+  }
+
+  /* Móvil: solo el símbolo del pack; escritorio: logo horizontal completo */
+  .nav__logo-full {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .nav__logo-full {
+      display: block;
+    }
+
+    .nav__logo-symbol {
+      display: none;
+    }
   }
 
   .nav__links {

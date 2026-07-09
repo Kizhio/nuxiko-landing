@@ -1,12 +1,14 @@
 ---
 // Pie de página simple.
+import Logo from './Logo.astro';
+
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="container footer__inner">
     <a href="#" class="footer__logo" aria-label="Nuxiko, volver arriba">
-      <span class="wordmark">Nux<span class="wordmark__i">i</span>ko</span>
+      <Logo variant="horizontal" height={32} alt="" />
     </a>
     <p class="footer__tagline">Gestión operativa para empresas de servicios.</p>
     <p class="footer__legal">© {year} Nuxiko. Todos los derechos reservados.</p>
@@ -28,10 +30,7 @@ const year = new Date().getFullYear();
   }
 
   .footer__logo {
-    font-weight: 700;
-    font-size: 1.1rem;
     text-decoration: none;
-    letter-spacing: -0.02em;
   }
 
   .footer__tagline {

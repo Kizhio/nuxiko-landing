@@ -138,11 +138,38 @@ const modules = [
     height: 2rem;
     color: var(--gold);
     margin-bottom: 1rem;
+    transition: transform 0.25s ease;
+  }
+
+  @media (hover: hover) {
+    .module:hover .module__icon {
+      transform: translateY(-2px);
+    }
   }
 
   .module h3 {
     font-size: 1.05rem;
     margin-bottom: 0.35rem;
+  }
+
+  /* Línea dorada que se dibuja bajo el título al pasar el ratón */
+  .module h3::after {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    margin-top: 0.4rem;
+    background: var(--gold);
+    opacity: 0.7;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  @media (hover: hover) {
+    .module:hover h3::after {
+      transform: scaleX(1);
+    }
   }
 
   .module p {

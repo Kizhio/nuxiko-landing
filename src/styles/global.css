@@ -197,11 +197,50 @@ p {
 .btn--primary {
   background: var(--gold);
   color: #141310;
+  position: relative;
+  overflow: hidden;
 }
 
 .btn--primary:hover {
   background: var(--gold-light);
   transform: translateY(-1px);
+}
+
+/* Shimmer: un solo barrido de luz al entrar con el ratón. Nada en bucle. */
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn--primary:hover::before {
+    animation: btn-shimmer 0.65s ease forwards;
+  }
+}
+
+@keyframes btn-shimmer {
+  from {
+    left: -60%;
+    opacity: 1;
+  }
+  to {
+    left: 125%;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary::before {
+    animation: none !important;
+  }
 }
 
 .btn--ghost {
@@ -216,43 +255,45 @@ p {
 
 /* ---------- Tarjetas ---------- */
 .card {
+  position: relative;
+  overflow: hidden;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
   transition:
     border-color 0.25s ease,
-    background-color 0.25s ease;
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .card:hover {
   border-color: var(--gold-border);
   background: var(--card-hover);
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.7);
 }
 
-/* ---------- Wordmark Nuxiko ----------
-   Texto blanco con la tilde de la "i" en dorado (como el logo).
-   La marca dorada se superpone al punto original de la i. */
-.wordmark {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.wordmark__i {
-  position: relative;
-  display: inline-block;
-}
-
-.wordmark__i::after {
+/* Brillo radial dorado que sigue al cursor (animations.js actualiza
+   --mx/--my). Solo con puntero real; en táctil no existe hover. */
+.card::after {
   content: '';
   position: absolute;
-  top: 0.06em;
-  left: 50%;
-  width: 0.3em;
-  height: 0.17em;
-  background: var(--gold);
-  transform: translateX(-46%) skewX(-22deg);
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 162, 75, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .card:hover::after {
+    opacity: 1;
+  }
 }
 
 /* ---------- Marco para fotos reales ----------

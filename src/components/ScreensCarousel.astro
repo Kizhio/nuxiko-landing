@@ -1,0 +1,676 @@
+---
+// "Así se ve Nuxiko en acción" — carrusel de pantallas del producto.
+//
+// Cómo funciona:
+// - Base (móvil, sin JS, o si el carrusel no se activa): fila con
+//   scroll horizontal nativo + scroll-snap. Siempre usable.
+// - Escritorio sin prefers-reduced-motion: animations.js añade la clase
+//   .is-coverflow y coloca las tarjetas en un escenario 3D tipo coverflow
+//   (central plana, laterales inclinadas), con flechas, puntos y teclado.
+// - prefers-reduced-motion: grid estático (ver media query abajo).
+//
+// Cada pantalla es un mockup CSS temporal.
+// REEMPLAZAR POR CAPTURA REAL: cuando existan capturas, sustituir el
+// contenido de .scr por <img src="/media/app/….webp" width height loading="lazy">.
+const screens = [
+  { id: 'admin', title: 'Panel admin', text: 'Todo lo que pasa hoy, en una pantalla.' },
+  { id: 'parte', title: 'Parte de operario', text: 'Se rellena desde el móvil, con fotos y firma.' },
+  { id: 'reportes', title: 'Reportes', text: 'Informes que se validan en un clic.' },
+  { id: 'alertas', title: 'Alertas inteligentes', text: 'Lo importante te busca a ti.' },
+  { id: 'inventario', title: 'Inventario', text: 'Material con nombre, apellidos y stock.' },
+  { id: 'vehiculos', title: 'Vehículos', text: 'ITV, repostajes y revisiones al día.' },
+  { id: 'documentos', title: 'Documentos', text: 'Contratos y certificados donde toca.' },
+  { id: 'roles', title: 'Roles y permisos', text: 'Cada perfil ve solo lo que le toca.' },
+];
+---
+
+<section class="section screens" id="pantallas" aria-labelledby="screens-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">El producto</p>
+      <h2 id="screens-title">Así se ve Nuxiko en acción</h2>
+      <p class="lead">Pantallas que resuelven trabajo. Sin diapositivas, sin humo.</p>
+    </div>
+  </div>
+
+  <div class="screens__viewport">
+    <div class="screens__track" data-screens-track tabindex="0" aria-label="Pantallas de Nuxiko. Usa las flechas del teclado para navegar.">
+      {
+        screens.map((s, i) => (
+          <article class="scr-card" data-scr-card data-index={i} aria-label={`${s.title}: ${s.text}`}>
+            <div class:list={['scr', `scr--${s.id}`]} aria-hidden="true">
+              <div class="scr__bar">
+                <i /><i /><i />
+                <span>app.nuxiko — {s.title}</span>
+              </div>
+
+              {s.id === 'admin' && (
+                <div class="scr__body">
+                  <div class="scr__kpis">
+                    <div class="scr__kpi"><b>14</b>Partes hoy</div>
+                    <div class="scr__kpi"><b>3</b>Avisos</div>
+                    <div class="scr__kpi"><b>6</b>Por validar</div>
+                  </div>
+                  <div class="scr__row"><span>Mantenimiento — Nave 2</span><em class="scr__chip scr__chip--ok">Validado</em></div>
+                  <div class="scr__row"><span>Limpieza — C/ Mayor</span><em class="scr__chip scr__chip--gold">En curso</em></div>
+                  <div class="scr__row"><span>Jardinería — Urb. Los Olivos</span><em class="scr__chip">Asignado</em></div>
+                </div>
+              )}
+
+              {s.id === 'parte' && (
+                <div class="scr__body">
+                  <div class="scr__field"><label>Trabajo realizado</label><i style="width:88%" /></div>
+                  <div class="scr__field"><label>Observaciones</label><i style="width:62%" /></div>
+                  <div class="scr__photos">
+                    <span class="scr__photo" /><span class="scr__photo" /><span class="scr__photo scr__photo--add">+</span>
+                  </div>
+                  <div class="scr__submit">Enviar parte con firma</div>
+                </div>
+              )}
+
+              {s.id === 'reportes' && (
+                <div class="scr__body">
+                  <svg class="scr__chart" viewBox="0 0 200 90" preserveAspectRatio="none">
+                    <line x1="4" y1="86" x2="196" y2="86" stroke="var(--border-strong)" stroke-width="1" />
+                    {[28, 44, 36, 60, 50, 74, 66].map((h, j) => (
+                      <rect x={12 + j * 27} y={86 - h} width="14" height={h} rx="2" fill={j === 5 ? 'var(--gold)' : 'var(--border-strong)'} />
+                    ))}
+                  </svg>
+                  <div class="scr__legend">
+                    <em class="scr__chip scr__chip--gold">Semana actual</em>
+                    <em class="scr__chip">Partes validados</em>
+                  </div>
+                </div>
+              )}
+
+              {s.id === 'alertas' && (
+                <div class="scr__body">
+                  <div class="scr__alert scr__alert--hot"><i>!</i><span>Aviso sin responsable · 3 días</span><em>ahora</em></div>
+                  <div class="scr__alert"><i>◷</i><span>Reporte semanal sin validar</span><em>2 h</em></div>
+                  <div class="scr__alert"><i>🚐</i><span>ITV Furgoneta 03 en 12 días</span><em>hoy</em></div>
+                </div>
+              )}
+
+              {s.id === 'inventario' && (
+                <div class="scr__body">
+                  <div class="scr__thead"><span>Material</span><span>Stock</span><span>Estado</span></div>
+                  <div class="scr__trow"><span>Guantes nitrilo T9</span><b>240</b><em class="scr__chip scr__chip--ok">OK</em></div>
+                  <div class="scr__trow"><span>Desengrasante 5L</span><b>12</b><em class="scr__chip scr__chip--gold">Bajo</em></div>
+                  <div class="scr__trow"><span>Filtros clima F7</span><b>36</b><em class="scr__chip scr__chip--ok">OK</em></div>
+                </div>
+              )}
+
+              {s.id === 'vehiculos' && (
+                <div class="scr__body">
+                  <div class="scr__vehicle">
+                    <b>Furgoneta 03</b><em>4827-KLM</em>
+                    <div class="scr__fuel"><i style="width:72%" /></div>
+                    <small>ITV: 09/2026 · Revisión en 12 días</small>
+                  </div>
+                  <div class="scr__vehicle">
+                    <b>Furgoneta 07</b><em>1194-JTD</em>
+                    <div class="scr__fuel"><i style="width:38%" /></div>
+                    <small>Repostaje registrado hoy 9:12</small>
+                  </div>
+                </div>
+              )}
+
+              {s.id === 'documentos' && (
+                <div class="scr__body">
+                  <div class="scr__file"><em class="scr__ext">PDF</em><span>Contrato mantenimiento Nave 2</span><small>1,2 MB</small></div>
+                  <div class="scr__file"><em class="scr__ext">PDF</em><span>Certificado legionela 2026</span><small>640 KB</small></div>
+                  <div class="scr__file"><em class="scr__ext">IMG</em><span>Plano riego — Urb. Los Olivos</span><small>2,1 MB</small></div>
+                  <div class="scr__file"><em class="scr__ext">XLS</em><span>Consumos vehículos Q2</span><small>88 KB</small></div>
+                </div>
+              )}
+
+              {s.id === 'roles' && (
+                <div class="scr__body">
+                  <div class="scr__thead"><span>Módulo</span><span>Operario</span><span>Encargado</span><span>Cliente</span></div>
+                  <div class="scr__perm"><span>Partes</span><i class="on" /><i class="on" /><i /></div>
+                  <div class="scr__perm"><span>Reportes</span><i /><i class="on" /><i class="on" /></div>
+                  <div class="scr__perm"><span>Inventario</span><i class="on" /><i class="on" /><i /></div>
+                  <div class="scr__perm"><span>Documentos</span><i /><i class="on" /><i class="on" /></div>
+                </div>
+              )}
+            </div>
+
+            <div class="scr-card__label">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Controles: solo visibles cuando el modo coverflow está activo -->
+    <div class="screens__controls" data-screens-controls hidden>
+      <button type="button" class="screens__btn" data-screens-prev aria-label="Pantalla anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="screens__dots" data-screens-dots role="tablist" aria-label="Ir a pantalla">
+        {screens.map((s, i) => (
+          <button type="button" role="tab" data-screens-dot={i} aria-label={s.title}></button>
+        ))}
+      </div>
+      <button type="button" class="screens__btn" data-screens-next aria-label="Pantalla siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <p class="visually-hidden" data-screens-live aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+  .screens__viewport {
+    position: relative;
+    margin-top: -1rem;
+  }
+
+  /* ===== Modo base: fila con scroll horizontal + snap (móvil / sin JS) ===== */
+  .screens__track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 1rem max(1.25rem, calc((100% - var(--container)) / 2)) 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .screens__track:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+  }
+
+  .scr-card {
+    flex: 0 0 min(340px, 84vw);
+    scroll-snap-align: center;
+  }
+
+  .scr-card__label {
+    padding: 0.9rem 0.25rem 0;
+  }
+
+  .scr-card__label h3 {
+    font-size: 1rem;
+  }
+
+  .scr-card__label p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.15rem;
+  }
+
+  /* ===== Pantalla mockup (CSS puro, REEMPLAZAR POR CAPTURA REAL) ===== */
+  .scr {
+    aspect-ratio: 16 / 10.5;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 0.68rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.65);
+  }
+
+  .scr__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-alt);
+    color: var(--text-dim);
+    font-size: 0.6rem;
+  }
+
+  .scr__bar i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  .scr__bar span {
+    margin-left: 0.4rem;
+  }
+
+  .scr__body {
+    flex: 1;
+    padding: 0.75rem;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    min-height: 0;
+  }
+
+  .scr__kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+
+  .scr__kpi {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.55rem;
+    color: var(--text-dim);
+    display: grid;
+  }
+
+  .scr__kpi b {
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .scr__row,
+  .scr__alert,
+  .scr__file {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.42rem 0.6rem;
+    color: var(--text-muted);
+  }
+
+  .scr__row span,
+  .scr__file span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .scr__chip {
+    font-style: normal;
+    font-size: 0.56rem;
+    font-weight: 600;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .scr__chip--ok {
+    color: var(--ok);
+    border-color: rgba(125, 168, 123, 0.4);
+    background: rgba(125, 168, 123, 0.08);
+  }
+
+  .scr__chip--gold {
+    color: var(--gold-light);
+    border-color: var(--gold-border);
+    background: var(--gold-dim);
+  }
+
+  /* Parte de operario */
+  .scr__field {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .scr__field label {
+    color: var(--text-dim);
+    font-size: 0.58rem;
+  }
+
+  .scr__field i {
+    display: block;
+    height: 0.55rem;
+    border-radius: 4px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+  }
+
+  .scr__photos {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .scr__photo {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(135deg, rgba(201, 162, 75, 0.12), transparent 60%),
+      var(--bg-alt);
+    border: 1px solid var(--border);
+  }
+
+  .scr__photo--add {
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    border-style: dashed;
+    border-color: var(--gold-border);
+    background: transparent;
+  }
+
+  .scr__submit {
+    background: var(--gold);
+    color: #141310;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 999px;
+    padding: 0.4rem;
+    font-size: 0.62rem;
+  }
+
+  /* Reportes */
+  .scr__chart {
+    width: 100%;
+    height: 5.2rem;
+  }
+
+  .scr__legend {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  /* Alertas */
+  .scr__alert i {
+    font-style: normal;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    flex-shrink: 0;
+    font-size: 0.6rem;
+  }
+
+  .scr__alert span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .scr__alert em {
+    font-style: normal;
+    color: var(--text-dim);
+    font-size: 0.56rem;
+    flex-shrink: 0;
+  }
+
+  .scr__alert--hot {
+    border-color: var(--gold-border);
+    background: var(--gold-dim);
+  }
+
+  .scr__alert--hot i {
+    color: var(--gold);
+    border-color: var(--gold-border);
+    font-weight: 700;
+  }
+
+  /* Inventario / Roles: filas tipo tabla */
+  .scr__thead {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 0.4rem;
+    color: var(--text-dim);
+    font-size: 0.56rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-inline: 0.6rem;
+  }
+
+  .scr--inventario .scr__thead {
+    grid-template-columns: 2fr 0.7fr 1fr;
+  }
+
+  .scr__trow {
+    display: grid;
+    grid-template-columns: 2fr 0.7fr 1fr;
+    gap: 0.4rem;
+    align-items: center;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.6rem;
+    color: var(--text-muted);
+  }
+
+  .scr__trow span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .scr__trow b {
+    color: var(--text);
+  }
+
+  .scr__perm {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 0.4rem;
+    align-items: center;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.42rem 0.6rem;
+    color: var(--text-muted);
+  }
+
+  .scr__perm i {
+    justify-self: start;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+  }
+
+  .scr__perm i.on {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* Vehículos */
+  .scr__vehicle {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 0.5rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .scr__vehicle b {
+    color: var(--text);
+  }
+
+  .scr__vehicle em {
+    font-style: normal;
+    font-size: 0.58rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    align-self: center;
+  }
+
+  .scr__fuel {
+    grid-column: 1 / -1;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .scr__fuel i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  .scr__vehicle small {
+    grid-column: 1 / -1;
+    color: var(--text-dim);
+    font-size: 0.56rem;
+  }
+
+  /* Documentos */
+  .scr__ext {
+    font-style: normal;
+    font-size: 0.52rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    border-radius: 4px;
+    padding: 0.12rem 0.3rem;
+    flex-shrink: 0;
+  }
+
+  .scr__file small {
+    color: var(--text-dim);
+    font-size: 0.56rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== Controles del carrusel ===== */
+  .screens__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .screens__btn {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .screens__btn:hover:not(:disabled),
+  .screens__btn:focus-visible {
+    border-color: var(--gold-border);
+    color: var(--gold-light);
+  }
+
+  .screens__btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .screens__btn svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .screens__dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .screens__dots button {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    padding: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .screens__dots button[aria-selected='true'] {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.25);
+  }
+
+  .screens__dots button:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
+  }
+
+  /* ===== Modo coverflow (lo activa animations.js en escritorio) ===== */
+  .screens.is-coverflow .screens__track {
+    display: block;
+    position: relative;
+    height: 24rem;
+    overflow: visible;
+    perspective: 1400px;
+    padding: 0;
+    margin-inline: auto;
+    max-width: 1100px;
+  }
+
+  .screens.is-coverflow .scr-card {
+    position: absolute;
+    left: 50%;
+    top: 0.5rem;
+    width: min(460px, 44vw);
+    margin-left: calc(min(460px, 44vw) / -2);
+    transform-style: preserve-3d;
+    cursor: pointer;
+    will-change: transform;
+  }
+
+  .screens.is-coverflow .scr-card__label {
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .screens.is-coverflow .scr-card.is-active .scr-card__label {
+    opacity: 1;
+  }
+
+  .screens.is-coverflow .scr-card.is-active {
+    cursor: default;
+  }
+
+  /* ===== prefers-reduced-motion: grid estático, nada se mueve ===== */
+  @media (prefers-reduced-motion: reduce) {
+    .screens__track {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      overflow: visible;
+      width: min(var(--container), 100% - 2.5rem);
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+
+    .scr-card {
+      flex: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) and (min-width: 640px) {
+    .screens__track {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) and (min-width: 960px) {
+    .screens__track {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

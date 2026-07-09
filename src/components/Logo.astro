@@ -1,0 +1,54 @@
+---
+// Logo Nuxiko — usa los archivos ORIGINALES del pack de marca (public/brand/).
+// No hay SVG recreado ni logo inventado: cada variante es un <img> del PNG
+// entregado. Cuando exista el vectorial definitivo, sustituir aquí las rutas.
+//
+// Uso:
+//   <Logo variant="horizontal" height={30} />  → logo horizontal completo
+//   <Logo variant="symbol" height={30} />      → solo el símbolo (fondo transparente)
+//   <Logo variant="stacked" height={80} />     → símbolo sobre wordmark
+interface Props {
+  variant?: 'horizontal' | 'symbol' | 'stacked';
+  /** Alto de render en px; el ancho sale solo (nunca se deforma). */
+  height?: number;
+  alt?: string;
+}
+
+const { variant = 'horizontal', height = 30, alt = 'Nuxiko' } = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const src = {
+  horizontal: `${base}brand/nuxiko-horizontal-logo.png`,
+  symbol: `${base}brand/nuxiko-symbol-transparent.png`,
+  stacked: `${base}brand/nuxiko-stacked-logo.png`,
+}[variant];
+
+// horizontal y stacked traen fondo negro opaco: con mix-blend-mode:screen el
+// negro se funde con el fondo carbón de la web sin tocar el archivo original.
+const blend = variant !== 'symbol';
+---
+
+<img
+  class:list={['logo', { 'logo--blend': blend }]}
+  src={src}
+  alt={alt}
+  style={`height:${height}px`}
+  loading="eager"
+  decoding="async"
+/>
+
+<style>
+  .logo {
+    display: block;
+    width: auto; /* mantiene la proporción: no se deforma */
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .logo--blend {
+    mix-blend-mode: screen;
+  }
+</style>

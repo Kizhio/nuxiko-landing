@@ -13,8 +13,8 @@
       <p class="kicker" data-hero="kicker">Gestión operativa para empresas de servicios</p>
 
       <h1 id="hero-title" class="hero__title">
-        <span class="hero__line" data-hero="line">Controla el trabajo real,</span>
-        <span class="hero__line" data-hero="line">no el caos <em>del día a día.</em></span>
+        <span class="hero__line" data-hero="line">Domina el caos.</span>
+        <span class="hero__line" data-hero="line">Controla <em>el terreno.</em></span>
       </h1>
 
       <p class="lead" data-hero="sub">
@@ -32,9 +32,14 @@
       </p>
     </div>
 
-    <!-- ===== Mockup del dashboard (CSS puro) ===== -->
-    <div class="hero__visual" data-hero="mockup" aria-hidden="true">
-      <div class="mockup">
+    <!-- ===== Mockup del dashboard (CSS puro) =====
+         data-hero-scene: el ratón inclina el mockup (tilt 3D suave, solo
+         con puntero real). Las tarjetas flotantes llevan data-depth para
+         moverse a distinta velocidad y dar sensación de profundidad. -->
+    <div class="hero__visual" data-hero="mockup" data-hero-scene aria-hidden="true">
+      <div class="hero__glow"></div>
+      <div class="hero__beam"></div>
+      <div class="mockup" data-hero-tilt>
         <div class="mockup__topbar">
           <span class="mockup__dot"></span>
           <span class="mockup__dot"></span>
@@ -89,7 +94,8 @@
               </div>
               <div class="mockup__row">
                 <span class="mockup__row-title">Inventario — salida de material, obra Norte</span>
-                <span class="mockup__badge mockup__badge--warn">Pendiente</span>
+                <!-- data-cycle: este estado evoluciona solo (pendiente→asignado→validado) -->
+                <span class="mockup__badge mockup__badge--warn" data-cycle>Pendiente</span>
               </div>
             </div>
           </div>
@@ -97,7 +103,7 @@
       </div>
 
       <!-- Tarjetas flotantes alrededor del mockup -->
-      <div class="float-card float-card--1" data-float>
+      <div class="float-card float-card--1" data-float data-depth="26">
         <span class="float-card__icon float-card__icon--ok">✓</span>
         <div>
           <strong>Parte #482 validado</strong>
@@ -105,19 +111,27 @@
         </div>
       </div>
 
-      <div class="float-card float-card--2" data-float>
+      <div class="float-card float-card--2" data-float data-depth="40">
         <span class="float-card__icon float-card__icon--gold">!</span>
         <div>
-          <strong>Alerta: aviso sin responsable</strong>
-          <small>lleva 3 días abierto</small>
+          <strong>Aviso asignado</strong>
+          <small>a M. Torres, hace 2 min</small>
         </div>
       </div>
 
-      <div class="float-card float-card--3" data-float>
+      <div class="float-card float-card--3" data-float data-depth="18">
         <span class="float-card__icon">🚐</span>
         <div>
-          <strong>Furgoneta 03</strong>
-          <small>revisión en 12 días</small>
+          <strong>Vehículo revisado</strong>
+          <small>Furgoneta 03 · ITV al día</small>
+        </div>
+      </div>
+
+      <div class="float-card float-card--4" data-float data-depth="32">
+        <span class="float-card__icon float-card__icon--gold">◷</span>
+        <div>
+          <strong>Reporte pendiente de validar</strong>
+          <small>Limpieza oficinas · semana 27</small>
         </div>
       </div>
     </div>
@@ -194,9 +208,36 @@
   .hero__visual {
     position: relative;
     max-width: 640px;
+    /* Escenario 3D: el tilt del mockup y las tarjetas viven en perspectiva */
+    perspective: 1100px;
+  }
+
+  /* Halo dorado difuso detrás del mockup — profundidad sin ruido */
+  .hero__glow {
+    position: absolute;
+    inset: -12% -8%;
+    background: radial-gradient(
+      ellipse 60% 50% at 55% 40%,
+      rgba(201, 162, 75, 0.1),
+      transparent 70%
+    );
+    filter: blur(24px);
+    pointer-events: none;
+  }
+
+  /* Línea dorada fina bajo el mockup: lo "apoya" visualmente */
+  .hero__beam {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -2.2rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-border) 30%, var(--gold-border) 70%, transparent);
+    pointer-events: none;
   }
 
   .mockup {
+    will-change: transform;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -400,6 +441,13 @@
     right: 8%;
   }
 
+  /* La 4ª tarjeta solo aparece en escritorio: en móvil saturaría el hero */
+  .float-card--4 {
+    display: none;
+    top: 30%;
+    right: -1.5rem;
+  }
+
   /* ===== Escritorio ===== */
   @media (min-width: 960px) {
     .hero {
@@ -414,6 +462,10 @@
 
     .float-card--2 {
       left: -2.5rem;
+    }
+
+    .float-card--4 {
+      display: flex;
     }
   }
 </style>

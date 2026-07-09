@@ -1,0 +1,248 @@
+---
+// "Nuxiko trabaja donde pasan las cosas" — foto de campo + móvil con la app.
+// La foto es un placeholder elegante generado en public/media/placeholders/.
+// REEMPLAZAR POR FOTO REAL: subir la foto a public/media/workers/worker-phone.webp
+// (vertical 4:5, máx 1600px, WebP) y cambiar el src del <img> de abajo.
+const badges = [
+  { icon: '✓', text: 'Parte enviado', ok: true },
+  { icon: '📷', text: 'Foto añadida', ok: false },
+  { icon: '✓', text: 'Cliente informado', ok: true },
+];
+---
+
+<section class="section section--alt" id="producto-real" aria-labelledby="preal-title">
+  <div class="container preal">
+    <div class="preal__copy" data-reveal>
+      <p class="kicker">Producto real</p>
+      <h2 id="preal-title">Nuxiko trabaja donde pasan las cosas.</h2>
+      <p class="lead">
+        No está pensado para quedarse bonito en una oficina. Está pensado para el móvil del
+        operario, la pantalla del encargado y la tranquilidad del cliente.
+      </p>
+    </div>
+
+    <div class="preal__visual" data-reveal-group>
+      <figure class="photo-frame preal__photo" data-reveal>
+        <img
+          src="/media/placeholders/worker-phone.webp"
+          alt="Espacio reservado para una foto real de un operario usando Nuxiko en el móvil"
+          width="1080"
+          height="1350"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <!-- Móvil con la app (mockup CSS).
+           REEMPLAZAR POR CAPTURA REAL: public/media/app/movil-parte.webp -->
+      <div class="preal__phone" data-reveal aria-hidden="true">
+        <div class="preal__phone-notch"></div>
+        <div class="preal__phone-screen">
+          <div class="preal__phone-head">
+            <b>Parte #483</b>
+            <em>En curso</em>
+          </div>
+          <div class="preal__phone-line" style="width: 86%"></div>
+          <div class="preal__phone-line" style="width: 64%"></div>
+          <div class="preal__phone-photos">
+            <span></span><span></span><span class="add">+</span>
+          </div>
+          <div class="preal__phone-btn">Enviar con firma</div>
+        </div>
+      </div>
+
+      {
+        badges.map((b, i) => (
+          <div class:list={['preal__badge', `preal__badge--${i + 1}`]} data-reveal>
+            <span class:list={['preal__badge-icon', { 'preal__badge-icon--ok': b.ok }]}>{b.icon}</span>
+            {b.text}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .preal {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .preal__copy .lead {
+    margin-top: 1rem;
+  }
+
+  .preal__visual {
+    position: relative;
+    max-width: 420px;
+    margin-inline: auto;
+    /* aire para el móvil solapado y los badges */
+    padding-right: 3.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .preal__photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ===== Móvil solapado ===== */
+  .preal__phone {
+    position: absolute;
+    right: 0;
+    bottom: -0.5rem;
+    width: min(200px, 52%);
+    background: #050506;
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 0.55rem 0.55rem 0.7rem;
+    box-shadow:
+      0 30px 50px -18px rgba(0, 0, 0, 0.85),
+      0 0 0 1px rgba(201, 162, 75, 0.08);
+  }
+
+  .preal__phone-notch {
+    width: 34%;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    margin: 0 auto 0.5rem;
+  }
+
+  .preal__phone-screen {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.7rem;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.66rem;
+  }
+
+  .preal__phone-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .preal__phone-head b {
+    color: var(--text);
+  }
+
+  .preal__phone-head em {
+    font-style: normal;
+    font-size: 0.56rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: 999px;
+    padding: 0.1rem 0.45rem;
+  }
+
+  .preal__phone-line {
+    height: 0.5rem;
+    border-radius: 4px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+  }
+
+  .preal__phone-photos {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .preal__phone-photos span {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(201, 162, 75, 0.14), transparent 60%),
+      var(--bg-alt);
+    border: 1px solid var(--border);
+  }
+
+  .preal__phone-photos .add {
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--gold-border);
+  }
+
+  .preal__phone-btn {
+    background: var(--gold);
+    color: #141310;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 999px;
+    padding: 0.4rem;
+    font-size: 0.6rem;
+  }
+
+  /* ===== Badges flotantes ===== */
+  .preal__badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text);
+    box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+  }
+
+  .preal__badge-icon {
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    font-size: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .preal__badge-icon--ok {
+    color: var(--ok);
+    border-color: rgba(125, 168, 123, 0.4);
+  }
+
+  .preal__badge--1 {
+    top: 6%;
+    left: -0.75rem;
+  }
+
+  .preal__badge--2 {
+    top: 38%;
+    right: -0.5rem;
+  }
+
+  .preal__badge--3 {
+    bottom: 18%;
+    left: -1rem;
+  }
+
+  /* ===== Escritorio: copy a la izquierda, composición a la derecha ===== */
+  @media (min-width: 960px) {
+    .preal {
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .preal__visual {
+      margin-inline: 0 1rem;
+    }
+
+    .preal__badge--2 {
+      right: -1.5rem;
+    }
+  }
+</style>

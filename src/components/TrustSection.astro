@@ -1,52 +1,161 @@
 ---
-// Sección confianza: sin clientes inventados ni cifras falsas. Solo origen real.
+// Sección confianza: sin clientes inventados, sin cifras falsas, sin premios.
+// Solo el origen real del producto y cómo se trabaja con cada empresa.
+// REEMPLAZAR POR FOTO REAL: public/media/workers/foreman-tablet.webp
+// (encargado revisando partes en tablet, horizontal 3:2).
 const statements = [
   'Diseñado desde trabajo real de campo, no desde una pizarra.',
-  'Creado con responsables que necesitan ver qué pasa, no solo recibir mensajes.',
-  'Pensado para equipos que trabajan fuera de una oficina.',
+  'Probado con flujos reales de operarios, encargados y clientes.',
+  'Construido para equipos que necesitan trazabilidad, no más ruido.',
+];
+
+const process = [
+  { step: '1', title: 'Escuchamos cómo trabajas', text: 'Antes de enseñarte nada, entendemos tu día a día real.' },
+  { step: '2', title: 'Activamos módulos', text: 'Solo los que usas. Nada de pantallas muertas.' },
+  { step: '3', title: 'Configuramos roles', text: 'Cada perfil ve exactamente lo que necesita ver.' },
+  { step: '4', title: 'Probamos con tu equipo', text: 'Con partes reales, en el móvil de tus operarios.' },
+  { step: '5', title: 'Ajustamos antes de escalar', text: 'Pulimos con feedback real, no con suposiciones.' },
 ];
 ---
 
-<section class="section section--alt" aria-labelledby="trust-title">
+<section class="section section--alt" id="confianza" aria-labelledby="trust-title">
   <div class="container">
-    <h2 id="trust-title" class="visually-hidden">Por qué confiar en Nuxiko</h2>
-    <div class="trust" data-reveal-group>
+    <div class="trust-top">
+      <div class="trust-intro" data-reveal-group>
+        <p class="kicker" data-reveal>Confianza</p>
+        <h2 id="trust-title" data-reveal>
+          Detrás de Nuxiko hay trabajo real, no una plantilla bonita.
+        </h2>
+        <ul class="trust__statements" role="list">
+          {
+            statements.map((s) => (
+              <li class="trust__statement" data-reveal>
+                {s}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <figure class="photo-frame trust__photo" data-reveal>
+        <img
+          src="/media/placeholders/foreman-tablet.webp"
+          alt="Espacio reservado para una foto real de un encargado revisando partes en una tablet"
+          width="1440"
+          height="960"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+
+    <ol class="trust-process" role="list" data-reveal-group>
       {
-        statements.map((s) => (
-          <p class="trust__statement" data-reveal>
-            {s}
-          </p>
+        process.map((p) => (
+          <li class="card trust-step" data-reveal>
+            <span class="trust-step__num" aria-hidden="true">{p.step}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>
 
 <style>
-  .trust {
+  .trust-top {
     display: grid;
-    gap: 2rem;
-    max-width: 52rem;
-    margin-inline: auto;
+    gap: 2.5rem;
+    align-items: center;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .trust-intro h2 {
+    max-width: 24ch;
+  }
+
+  .trust__statements {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.75rem;
   }
 
   .trust__statement {
     position: relative;
-    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-size: clamp(1rem, 2vw, 1.15rem);
     font-weight: 550;
-    line-height: 1.4;
+    line-height: 1.45;
     letter-spacing: -0.01em;
     padding-left: 1.5rem;
+    color: var(--text-muted);
   }
 
   .trust__statement::before {
     content: '';
     position: absolute;
     left: 0;
-    top: 0.35em;
-    width: 0.55rem;
-    height: 0.55rem;
+    top: 0.42em;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
     background: var(--gold);
+  }
+
+  .trust__photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* ===== Proceso en 5 pasos ===== */
+  .trust-process {
+    display: grid;
+    gap: 1rem;
+    counter-reset: step;
+  }
+
+  .trust-step {
+    padding: 1.25rem;
+  }
+
+  .trust-step__num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+    background: var(--gold-dim);
+  }
+
+  .trust-step h3 {
+    font-size: 0.98rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .trust-step p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  @media (min-width: 640px) {
+    .trust-process {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .trust-top {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 4rem;
+    }
+
+    .trust-process {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
   }
 </style>
